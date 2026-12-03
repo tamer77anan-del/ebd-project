@@ -15,7 +15,7 @@ import Dashboard from "../components/Dashboard.jsx";
 function ChaletPage({ user }) {
   const { id } = useParams();
   const navigate = useNavigate();
-  const [Chalet, setChalet] = useState(null);
+  const [chalet, setChalet] = useState(null);
   const [bookings, setBookings] = useState([]);
   const [expenses, setExpenses] = useState([]);
   const [dashboard, setDashboard] = useState(null);
