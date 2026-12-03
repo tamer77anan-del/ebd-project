@@ -135,7 +135,7 @@ export async function handleDelete(req, res) {
     return res.status(404).json({ error: "Chalet not found" });
   }
   if (!isOwner(chalet, req.user.id)) {
-    return res.status(403).json({ error: "You do not have permission to edit this chalet." });
+    return res.status(403).json({ error: "You are not an owner of this chalet" });
   }
   await removeBookingsByChalet(req.params.id);
   await removeExpensesByChalet(req.params.id);
@@ -154,7 +154,7 @@ export async function handleAddOwner(req, res) {
     return res.status(404).json({ error: "Chalet not found" });
   }
   if (!isOwner(chalet, req.user.id)) {
-    return res.status(403).json({ error: "You do not have permission to edit this chalet." });
+    return res.status(403).json({ error: "You are not an owner of this chalet" });
   }
   const newOwner = await getUserByEmail(data.email);
   if (!newOwner) {
@@ -180,7 +180,7 @@ export async function handleRemoveOwner(req, res) {
     return res.status(404).json({ error: "Chalet not found" });
   }
   if (!isOwner(chalet, req.user.id)) {
-    return res.status(403).json({ error: "You do not have permission to edit this chalet." });
+    return res.status(403).json({ error: "You are not an owner of this chalet" });
   }
   if (req.params.userId === req.user.id) {
     return res.status(400).json({ error: "You cannot remove yourself" });
