@@ -66,7 +66,7 @@ function ChaletPage({ user }) {
         <h2>{chalet.name}</h2>
         <p>{chalet.area}</p>
         <p>{chalet.pricePerWeek} EGP per week · {chalet.weeks} summer weeks</p>
-        <Link to="/chalets">Back to chalets</Link>
+        <Link to="/chalets">Back to all chalets</Link>
       </div>
       {mine && <RequestList bookings={bookings} onChange={loadPage} />}
       {mine && <WeekList chalet={chalet} bookings={bookings} user={user} onChange={loadPage} />}
