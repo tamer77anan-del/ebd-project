@@ -58,9 +58,9 @@ Shalehna is a web app for Egyptian families and friends who share one chalet in 
 ```js
 const userSchema = new mongoose.Schema({
   name: { type: String, required: true },
-  email: { type: String, required: true, unique: true },
+  email: { type: String, required: true, unique: true, lowercase: true },
   password: { type: String, required: true }, // stored hashed, never as plain text
-  role: { type: String, required: true },
+  role: { type: String, default: "guest" }, // "owner" or "guest"
 });
 ```
 
@@ -106,27 +106,33 @@ const expenseSchema = new mongoose.Schema({
 
 ## 6. Run it locally
 
-> Leave this section as it is until Submission 2 (Thursday 10 December 2026,
-> 23:59). Then fill it in: we follow these steps to run your project.
+You need Node.js 22 or newer and a MongoDB Atlas database.
 
 ### Back end
 
 ```bash
 cd backend
 npm install
-# create backend/.env from backend/.env.example (see the table below)
-npm start
 ```
 
-The API runs on http://localhost:3000.
+Create the file `backend/.env` (copy `backend/.env.example`) and fill in:
 
 | Variable in `.env` | What it is |
 |---|---|
-| `MONGODB_URI` | The connection string of your MongoDB Atlas database |
+| `MONGODB_URI` | The connection string of your MongoDB Atlas database (the data goes into the database `shalehna`) |
 | `JWT_SECRET` | Any long random text, used to sign login tokens |
-| [Any other variable] | [What it is] |
+
+Then start it:
+
+```bash
+npm start
+```
+
+The API runs on http://localhost:3000. Check it with http://localhost:3000/api/health, which answers `{ "status": "ok" }`.
 
 ### Front end
+
+In a second terminal:
 
 ```bash
 cd frontend
@@ -134,4 +140,4 @@ npm install
 npm run dev
 ```
 
-The app runs on [the address `npm run dev` prints, e.g. http://localhost:5173].
+The app runs on http://localhost:5173. Keep the back end running at the same time.
