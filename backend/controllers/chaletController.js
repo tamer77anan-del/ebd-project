@@ -109,7 +109,7 @@ export async function handleUpdate(req, res) {
   }
   const chalet = await getChaletById(req.params.id);
   if (!chalet) {
-    return res.status(404).json({ error: "Chalet not found" });
+    return res.status(404).json({ error: "Chalet not found. Please check the ID and try again." });
   }
   if (!isOwner(chalet, req.user.id)) {
     return res.status(403).json({ error: "You are not an owner of this chalet" });
